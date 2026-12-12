@@ -271,3 +271,35 @@ td{color:#d7e2f7}
   .contact-intro,.contact-form-wrap{padding:26px}
   .form-submit{width:100%}
 }
+
+/* Floating portfolio guide avatar */
+.portfolio-guide{position:fixed;left:78vw;top:68vh;z-index:1200;width:92px;height:92px;transition:left 1.2s cubic-bezier(.22,.8,.2,1),top 1.2s cubic-bezier(.22,.8,.2,1);filter:drop-shadow(0 16px 30px rgba(0,0,0,.45))}
+.guide-avatar-btn{position:relative;width:92px;height:92px;border-radius:50%;border:2px solid rgba(78,242,232,.65);background:radial-gradient(circle at 35% 30%,#1a2e58,#0a1428 70%);padding:0;cursor:pointer;overflow:visible;box-shadow:0 0 0 6px rgba(78,242,232,.08),0 0 30px rgba(78,242,232,.2);animation:guideFloat 3.6s ease-in-out infinite}
+.guide-avatar{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.08) translateY(4px)}
+.guide-pulse{position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(78,242,232,.45);animation:guidePulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes guidePulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes guideFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.guide-bubble{position:absolute;right:104px;bottom:18px;width:min(320px,calc(100vw - 150px));background:linear-gradient(180deg,rgba(18,28,52,.96),rgba(9,15,30,.96));border:1px solid rgba(78,242,232,.28);border-radius:18px;padding:16px 16px 14px;backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.guide-bubble::after{content:'';position:absolute;right:-8px;bottom:28px;width:16px;height:16px;background:rgba(12,20,38,.96);border-right:1px solid rgba(78,242,232,.28);border-bottom:1px solid rgba(78,242,232,.28);transform:rotate(-45deg)}
+.guide-name{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--primary);margin-bottom:8px}
+.guide-text{color:#dce8fb;font-size:.9rem;line-height:1.65;margin:0}
+.guide-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.guide-btn{padding:7px 10px;border-radius:9px;border:1px solid rgba(78,242,232,.35);background:rgba(78,242,232,.12);color:#dffffa;font:inherit;font-size:.72rem;cursor:pointer}
+.guide-btn:hover{background:rgba(78,242,232,.2)}
+.guide-btn-muted{background:rgba(255,255,255,.03);border-color:rgba(120,160,255,.2);color:#c7d6f3}
+.guide-pop{animation:guidePop .35s ease}
+@keyframes guidePop{0%{transform:translateY(6px) scale(.98);opacity:.4}100%{transform:translateY(0) scale(1);opacity:1}}
+.guide-moving .guide-avatar-btn{animation:guideFloat 3.6s ease-in-out infinite, guideWalk .6s ease-in-out 2}
+@keyframes guideWalk{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg) translateY(-2px)}75%{transform:rotate(8deg) translateY(-2px)}}
+.guide-hidden-bubble .guide-bubble{display:none}
+@media (max-width: 800px){
+  .portfolio-guide{width:74px;height:74px}
+  .guide-avatar-btn{width:74px;height:74px}
+  .guide-bubble{right:84px;width:min(260px,calc(100vw - 120px));padding:12px}
+  .guide-text{font-size:.82rem}
+}
+@media (max-width: 520px){
+  .portfolio-guide{left:auto !important;right:14px !important;top:auto !important;bottom:86px;transform:none}
+  .guide-bubble{right:0;bottom:84px;width:min(280px,calc(100vw - 28px))}
+  .guide-bubble::after{right:26px;bottom:-8px;transform:rotate(45deg)}
+}

@@ -84,7 +84,23 @@
     {% block content %}{% endblock %}
 </main>
 
-<a href="#" id="backToTop" class="back-to-top" title="Volver arriba">â†‘</a>
+<div id="portfolio-guide" class="portfolio-guide" aria-live="polite">
+    <div class="guide-bubble" id="guideBubble">
+        <p class="guide-name">Alex IA Guide</p>
+        <p id="guideText" class="guide-text">Hola, soy el asistente de Alex. Te gu?o por el portafolio.</p>
+        <div class="guide-actions">
+            <button type="button" id="guidePrev" class="guide-btn guide-btn-muted">Atr?s</button>
+            <button type="button" id="guideNext" class="guide-btn">Siguiente</button>
+            <button type="button" id="guideClose" class="guide-btn guide-btn-muted">Ocultar</button>
+        </div>
+    </div>
+    <button type="button" class="guide-avatar-btn" id="guideAvatarBtn" aria-label="Abrir gu?a del portafolio">
+        <span class="guide-pulse"></span>
+        <img src="{% static 'avatar-data-analyst.svg' %}" alt="Avatar gu?a" class="guide-avatar">
+    </button>
+</div>
+
+<a href="#" id="backToTop" class="back-to-top" title="Volver arriba">?</a>
 
 <footer class="site-footer">
     <div class="footer-grid">
@@ -187,6 +203,7 @@ revealElements.forEach(el => {
     observer.observe(el);
 });
 
+
 // 3D Tilt on cards
 document.querySelectorAll('.project-card, .service-card').forEach(card => {
     card.addEventListener('mousemove', function(e) {
@@ -197,12 +214,67 @@ document.querySelectorAll('.project-card, .service-card').forEach(card => {
         const centerY = rect.height / 2;
         const rotateX = (y - centerY) / 20;
         const rotateY = (centerX - x) / 20;
-        this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+        this.style.transform = perspective(1000px) rotateX(deg) rotateY(deg) translateY(-6px);
     });
     card.addEventListener('mouseleave', function() {
         this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
     });
 });
+
+// Portfolio guide avatar
+(function() {
+    const guide = document.getElementById('portfolio-guide');
+    const text = document.getElementById('guideText');
+    const bubble = document.getElementById('guideBubble');
+    const next = document.getElementById('guideNext');
+    const prev = document.getElementById('guidePrev');
+    const closeBtn = document.getElementById('guideClose');
+    const avatarBtn = document.getElementById('guideAvatarBtn');
+    if (!guide || !text) return;
+    const stops = [
+        {sel: '.hero', msg: 'Bienvenido al portafolio de Alex. Aqu? ver?s an?lisis de datos e IA aplicada a negocio.', x: 78, y: 68},
+        {sel: '#about', msg: 'Este es el perfil de Alex: analista de datos enfocado en decisiones inteligentes.', x: 18, y: 62},
+        {sel: '#proyectos', msg: 'Aqu? est?n los proyectos, con resultados y tecnolog?as usadas.', x: 76, y: 58},
+        {sel: '#servicios', msg: 'En servicios puedes pedir ayuda en dashboards, automatizaci?n, SEO local y m?s.', x: 20, y: 58},
+        {sel: '#herramientas', msg: 'Estas son las herramientas y skills con las que trabaja.', x: 76, y: 62},
+        {sel: '#contacto', msg: 'Si te interesa, aqu? puedes escribirle o contactarlo por WhatsApp.', x: 72, y: 55}
+    ].filter(s => document.querySelector(s.sel));
+    let i = 0, timer = null, hidden = false;
+    function place(stop, animate) {
+        if (hidden) return;
+        const x = Math.max(8, Math.min(stop.x, 86));
+        const y = Math.max(18, Math.min(stop.y, 78));
+        guide.style.left = x + 'vw';
+        guide.style.top = y + 'vh';
+        guide.classList.toggle('guide-moving', !!animate);
+        text.textContent = stop.msg;
+        bubble.classList.remove('guide-pop');
+        void bubble.offsetWidth;
+        bubble.classList.add('guide-pop');
+    }
+    function goTo(index, scroll) {
+        if (!stops.length) return;
+        i = (index + stops.length) % stops.length;
+        const stop = stops[i];
+        place(stop, true);
+        if (scroll) { const el = document.querySelector(stop.sel); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+    function start() { clearInterval(timer); timer = setInterval(() => { if (!hidden) goTo(i + 1, false); }, 6500); }
+    next && next.addEventListener('click', () => { goTo(i + 1, true); start(); });
+    prev && prev.addEventListener('click', () => { goTo(i - 1, true); start(); });
+    closeBtn && closeBtn.addEventListener('click', () => {
+        hidden = !hidden;
+        guide.classList.toggle('guide-hidden-bubble', hidden);
+        closeBtn.textContent = hidden ? 'Mostrar' : 'Ocultar';
+        if (!hidden) { place(stops[i], false); start(); }
+    });
+    avatarBtn && avatarBtn.addEventListener('click', () => {
+        if (hidden) { hidden = false; guide.classList.remove('guide-hidden-bubble'); closeBtn.textContent='Ocultar'; }
+        goTo(i + 1, true); start();
+    });
+    goTo(0, false);
+    start();
+})();
 </script>
 </body>
 </html>
