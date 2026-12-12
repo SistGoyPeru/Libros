@@ -27,11 +27,117 @@
     {% if GA_MEASUREMENT_ID %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_MEASUREMENT_ID }}"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '{{ GA_MEASUREMENT_ID }}');
-    </script>
+// Loader fast
+(function() {
+    const loader = document.getElementById('loader');
+    function hideLoader(){ if(!loader||loader.dataset.done) return; loader.dataset.done='1'; loader.classList.add('loader-hidden'); setTimeout(function(){ loader.style.display='none'; },200); }
+    document.addEventListener('DOMContentLoaded', hideLoader);
+    window.addEventListener('load', hideLoader);
+    setTimeout(hideLoader, 800);
+})();
+
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('siteNav').classList.toggle('nav-open');
+    this.classList.toggle('active');
+});
+
+const typeEl = document.getElementById('typewriterText');
+if (typeEl) {
+    const text = typeEl.dataset.text || 'An?lisis de datos & IA';
+    let i = 0;
+    const tick = function(){ if (i < text.length) { typeEl.textContent += text.charAt(i++); setTimeout(tick, 18); } };
+    setTimeout(tick, 200);
+}
+
+document.querySelectorAll('.site-nav a').forEach(function(a){
+    a.addEventListener('click', function(){
+        document.getElementById('siteNav').classList.remove('nav-open');
+        document.getElementById('hamburger').classList.remove('active');
+    });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+    anchor.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+});
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.site-nav a[data-section]');
+window.addEventListener('scroll', function(){
+    let current = '';
+    sections.forEach(function(s){ if (window.scrollY >= s.offsetTop - 150) current = s.getAttribute('id'); });
+    navLinks.forEach(function(l){ l.classList.toggle('nav-active', l.dataset.section === current); });
+});
+
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', function(){ backBtn.classList.toggle('visible', window.scrollY > 400); });
+
+const revealElements = document.querySelectorAll('.project-card, .service-card, .section-headline, .about-grid');
+const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){ if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealElements.forEach(function(el){ el.classList.add('reveal'); observer.observe(el); });
+
+if (window.matchMedia('(pointer:fine)').matches) {
+  document.querySelectorAll('.project-card, .service-card').forEach(function(card){
+    let raf=null;
+    card.addEventListener('mousemove', function(e){
+      if (raf) return;
+      const self=this;
+      raf=requestAnimationFrame(function(){ raf=null;
+        const r=self.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+        self.style.transform='perspective(1000px) rotateX('+((y-r.height/2)/25)+'deg) rotateY('+((r.width/2-x)/25)+'deg) translateY(-4px)';
+      });
+    });
+    card.addEventListener('mouseleave', function(){ this.style.transform=''; });
+  });
+}
+
+(function() {
+    const guide = document.getElementById('portfolio-guide');
+    const text = document.getElementById('guideText');
+    const bubble = document.getElementById('guideBubble');
+    const next = document.getElementById('guideNext');
+    const prev = document.getElementById('guidePrev');
+    const closeBtn = document.getElementById('guideClose');
+    const avatarBtn = document.getElementById('guideAvatarBtn');
+    if (!guide || !text) return;
+    const stops = [
+        {sel: '.hero', msg: 'Bienvenido al portafolio de Alex. Aqu? ver?s an?lisis de datos e IA aplicada a negocio.', x: 78, y: 68},
+        {sel: '#about', msg: 'Este es el perfil de Alex: analista de datos enfocado en decisiones inteligentes.', x: 18, y: 62},
+        {sel: '#proyectos', msg: 'Aqu? est?n los proyectos, con resultados y tecnolog?as usadas.', x: 76, y: 58},
+        {sel: '#servicios', msg: 'En servicios puedes pedir ayuda en dashboards, automatizaci?n, SEO local y m?s.', x: 20, y: 58},
+        {sel: '#herramientas', msg: 'Estas son las herramientas y skills con las que trabaja.', x: 76, y: 62},
+        {sel: '#contacto', msg: 'Si te interesa, aqu? puedes escribirle o contactarlo por WhatsApp.', x: 72, y: 55}
+    ].filter(function(s){ return document.querySelector(s.sel); });
+    let i = 0, timer = null, hidden = false;
+    function place(stop) {
+        if (hidden) return;
+        guide.style.left = Math.max(8, Math.min(stop.x, 86)) + 'vw';
+        guide.style.top = Math.max(18, Math.min(stop.y, 78)) + 'vh';
+        text.textContent = stop.msg;
+        bubble.classList.remove('guide-pop'); void bubble.offsetWidth; bubble.classList.add('guide-pop');
+    }
+    function goTo(index, scroll) {
+        if (!stops.length) return;
+        i = (index + stops.length) % stops.length;
+        place(stops[i]);
+        if (scroll) { const el = document.querySelector(stops[i].sel); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+    function start() { clearInterval(timer); timer = setInterval(function(){ if (!hidden) goTo(i + 1, false); }, 6500); }
+    if (next) next.addEventListener('click', function(){ goTo(i + 1, true); start(); });
+    if (prev) prev.addEventListener('click', function(){ goTo(i - 1, true); start(); });
+    if (closeBtn) closeBtn.addEventListener('click', function(){ hidden = !hidden; guide.classList.toggle('guide-hidden-bubble', hidden); closeBtn.textContent = hidden ? 'Mostrar' : 'Ocultar'; if (!hidden) { place(stops[i]); start(); } });
+    if (avatarBtn) avatarBtn.addEventListener('click', function(){ if (hidden) { hidden = false; guide.classList.remove('guide-hidden-bubble'); closeBtn.textContent='Ocultar'; } goTo(i + 1, true); start(); });
+    goTo(0, false); start();
+})();
+</script>
     {% endif %}
 </head>
 <body>
