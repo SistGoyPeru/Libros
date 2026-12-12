@@ -1,7 +1,7 @@
 {% extends 'store/base.html' %}
 {% load static %}
 
-{% block title %}Portafolio Profesional de Datos{% endblock %}
+{% block title %}Portafolio IA & Data | Alex Goyzueta{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -31,7 +31,7 @@
     </div>
     <div class="hero-content">
         <p class="eyebrow" id="typewriterText" data-text="{{ about.hero_subtitle|default:'Análisis de datos profesional' }}"></p>
-        <h1>{% if about.hero_title %}{{ about.hero_title|safe }}{% else %}Transforma datos<br>en <span class="glitch-word" style="color: var(--gold); text-shadow: 0 0 30px var(--gold-glow);">poder</span>{% endif %}</h1>
+        <h1>{% if about.hero_title %}{{ about.hero_title|safe }}{% else %}Transforma datos<br>en <span class="glitch-word">decisiones inteligentes</span>{% endif %}</h1>
         <p class="hero-copy">{{ about.hero_subtitle|default:'Dashboards interactivos, automatización inteligente y análisis profundo para llevar tu negocio al siguiente nivel.' }}</p>
                 <div class="hero-actions">
             <a class="button" href="#contacto">ACTIVAR CONSULTORÍA</a>
@@ -39,7 +39,7 @@
             {% if about and about.cv_url %}<a class="button button-secondary" href="{{ about.cv_url }}" target="_blank" rel="noopener">DESCARGAR CV</a>{% endif %}
         </div>
         <div class="hero-status">
-            <span class="status-dot"></span> SISTEMA LISTO · TODOS LOS MÓDULOS OPERATIVOS
+            <span class="status-dot"></span> SISTEMA IA LISTO ? M?DULOS OPERATIVOS
         </div>
     </div>
 </section>

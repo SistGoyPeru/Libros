@@ -18,7 +18,10 @@
     <meta name="twitter:title" content="{% block twitter_title %}Portafolio de Alex Goyzueta Delgado | Data Analyst{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}Proyectos de anÃ¡lisis de datos, dashboards, automatizaciÃ³n y servicios profesionales.{% endblock %}">
     <meta name="twitter:image" content="{% block twitter_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'banner.png' %}{% endblock %}">
-    <link rel="stylesheet" href="{% static 'style.css' %}?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=5">
     <link rel="icon" href="{% static 'logo1.jpg' %}" type="image/jpeg">
     <link rel="apple-touch-icon" href="{% static 'logo1.jpg' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -33,12 +36,17 @@
     {% endif %}
 </head>
 <body>
+<div class="ai-bg" aria-hidden="true">
+  <div class="ai-grid"></div>
+  <div class="ai-orb ai-orb-a"></div>
+  <div class="ai-orb ai-orb-b"></div>
+</div>
 
 <div id="loader" class="loader">
     <div class="loader-ring"></div>
     <div class="loader-ring" style="width: 100px; height: 100px; animation-direction: reverse; animation-duration: 1.5s;"></div>
     <div class="loader-ring" style="width: 50px; height: 50px; animation-duration: 1s;"></div>
-    <p class="loader-text">INICIANDO SISTEMA</p>
+    <p class="loader-text">INICIALIZANDO IA PORTFOLIO</p>
 </div>
 
 <header class="site-header">
@@ -54,21 +62,19 @@
             <span></span><span></span><span></span>
         </button>
         <nav class="site-nav" id="siteNav">
-            <a href="/" data-section="hero">ðŸ  Inicio</a>
-            <a href="/#about" data-section="about">ðŸ‘¤ Sobre mÃ­</a>
-            <a href="/#proyectos" data-section="proyectos">ðŸ“Š Proyectos</a>
-            <a href="/#libros" data-section="libros">ðŸ“š Libros</a>
-            <a href="/#cursos" data-section="cursos">ðŸŽ“ Cursos</a>
-            <a href="/#herramientas" data-section="herramientas">ðŸ› ï¸ Skills</a>
-            <a href="/#blog" data-section="blog">ðŸ“ Blog</a>
-            <a href="/#servicios" data-section="servicios">ðŸ’¼ Servicios</a>
-            <a href="/#testimonios" data-section="testimonios">ðŸ’¬ Testimonios</a>
-            <a href="/#contacto" data-section="contacto">ðŸ“ž Contacto</a>
+            <a href="/" data-section="hero">Inicio</a>
+            <a href="/#about" data-section="about">Sobre m?</a>
+            <a href="/#proyectos" data-section="proyectos">Proyectos</a>
+            <a href="/#libros" data-section="libros">Libros</a>
+            <a href="/#servicios" data-section="servicios">Servicios</a>
+            <a href="/#herramientas" data-section="herramientas">Skills</a>
+            <a href="/#blog" data-section="blog">Blog</a>
+            <a href="/#contacto" data-section="contacto">Contacto</a>
             {% if user.is_authenticated %}
-                <a href="{% url 'store_dashboard' %}" class="admin-lock" title="Dashboard">âš™ï¸</a>
+                <a href="{% url 'store_dashboard' %}" class="admin-lock" title="Dashboard">Dashboard</a>
                 <a href="{% url 'admin_logout' %}">Salir</a>
             {% else %}
-                <a href="{% url 'admin_access' %}" class="admin-lock" title="Admin">ðŸ”’</a>
+                <a href="{% url 'admin_access' %}" class="admin-lock" title="Admin">Admin</a>
             {% endif %}
         </nav>
     </div>
@@ -83,7 +89,7 @@
 <footer class="site-footer">
     <div class="footer-grid">
         <div class="footer-line"></div>
-        <p>Â© <span id="currentYear"></span> Â· Alex Goyzueta Delgado Â· Data Analyst</p>
+        <p>? <span id="currentYear"></span> Alex Goyzueta Delgado ? Data Analyst & AI</p>
         <div class="footer-line"></div>
     </div>
 </footer>
