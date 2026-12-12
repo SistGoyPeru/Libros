@@ -19,7 +19,7 @@
     <meta name="twitter:description" content="{% block twitter_description %}Proyectos de anÃ¡lisis de datos, dashboards, automatizaciÃ³n y servicios profesionales.{% endblock %}">
     <meta name="twitter:image" content="{% block twitter_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'banner.png' %}{% endblock %}">
     <!-- fonts load async to avoid blocking -->
-    <link rel="stylesheet" href="{% static 'style.css' %}?v=8">
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=9">
     <link rel="icon" href="{% static 'logo1.jpg' %}" type="image/jpeg">
     <link rel="apple-touch-icon" href="{% static 'logo1.jpg' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
@@ -27,15 +27,6 @@
     {% if GA_MEASUREMENT_ID %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_MEASUREMENT_ID }}"></script>
     <script>
-// Loader fast
-(function() {
-    const loader = document.getElementById('loader');
-    function hideLoader(){ if(!loader||loader.dataset.done) return; loader.dataset.done='1'; loader.classList.add('loader-hidden'); setTimeout(function(){ loader.style.display='none'; },200); }
-    document.addEventListener('DOMContentLoaded', hideLoader);
-    window.addEventListener('load', hideLoader);
-    setTimeout(hideLoader, 800);
-})();
-
 document.getElementById('currentYear').textContent = new Date().getFullYear();
 
 document.getElementById('hamburger').addEventListener('click', function() {
@@ -149,9 +140,7 @@ if (window.matchMedia('(pointer:fine)').matches) {
   <div class="ai-orb ai-orb-b"></div>
 </div>
 
-<div id="loader" class="loader">
-    <div class="loader-ring"></div>
-    <div class="loader-ring" style="width: 100px; height: 100px; animation-direction: reverse; animation-duration: 1.5s;"></div>
+<div class="loader-ring" style="width: 100px; height: 100px; animation-direction: reverse; animation-duration: 1.5s;"></div>
     <div class="loader-ring" style="width: 50px; height: 50px; animation-duration: 1s;"></div>
     <p class="loader-text">INICIALIZANDO IA PORTFOLIO</p>
 </div>
@@ -218,15 +207,6 @@ if (window.matchMedia('(pointer:fine)').matches) {
 </footer>
 
 <script>
-// Loader fast
-(function() {
-    const loader = document.getElementById('loader');
-    function hideLoader(){ if(!loader||loader.dataset.done) return; loader.dataset.done='1'; loader.classList.add('loader-hidden'); setTimeout(()=>loader.style.display='none',200); }
-    document.addEventListener('DOMContentLoaded', hideLoader);
-    window.addEventListener('load', hideLoader);
-    setTimeout(hideLoader, 800);
-})();
-
 // Dynamic year
 document.getElementById('currentYear').textContent = new Date().getFullYear();
 
