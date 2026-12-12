@@ -1,0 +1,7 @@
+﻿User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /admin-entrar/
+Disallow: /admin-salir/
+
+Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml
