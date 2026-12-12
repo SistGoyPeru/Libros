@@ -30,7 +30,7 @@ class LibroSitemap(Sitemap):
     priority = 0.6
 
     def items(self):
-        return Libro.objects.filter(publicado=True).exclude(payhip_url='').exclude(payhip_url__isnull=True)
+        return Libro.objects.filter(publicado=True).exclude(payhip_url='').exclude(payhip_url__isnull=True).order_by('pk')
 
     def location(self, obj):
         return obj.get_absolute_url()

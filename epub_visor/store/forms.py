@@ -1,6 +1,6 @@
 from django import forms
 from .models import (
-    AboutMe, BlogArticle, BlogComment, ContactInfo, Course, Libro,
+    AboutMe, BlogArticle, BlogComment, ContactInfo, ContactMessage, Course, Libro,
     Project, Service, SocialLink, Testimonial, Tool,
 )
 
@@ -106,3 +106,15 @@ class ContactInfoForm(forms.ModelForm):
         model = ContactInfo
         fields = '__all__'
         widgets = {'mensaje_bienvenida': forms.Textarea(attrs={'rows': 4})}
+
+
+class ContactMessageForm(forms.ModelForm):
+    class Meta:
+        model = ContactMessage
+        fields = ['nombre', 'email', 'servicio', 'mensaje']
+        widgets = {
+            'nombre': forms.TextInput(attrs={'placeholder': 'Tu nombre'}),
+            'email': forms.EmailInput(attrs={'placeholder': 'Tu correo'}),
+            'servicio': forms.TextInput(attrs={'placeholder': 'Servicio de interés (opcional)'}),
+            'mensaje': forms.Textarea(attrs={'rows': 4, 'placeholder': 'Cuéntame sobre tu proyecto...'}),
+        }

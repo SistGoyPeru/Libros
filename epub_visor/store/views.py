@@ -16,7 +16,7 @@ from .models import (
     Testimonial, Tool,
 )
 from .forms import (
-    AboutMeForm, BlogArticleForm, BlogCommentForm, ContactInfoForm,
+    AboutMeForm, BlogArticleForm, BlogCommentForm, ContactInfoForm, ContactMessageForm,
     CourseForm, LibroForm, ProjectForm, ServiceForm, SocialLinkForm,
     TestimonialForm, ToolForm,
 )
@@ -43,6 +43,22 @@ def home(request):
     )
     if categoria_seleccionada:
         libros = libros.filter(categoria=categoria_seleccionada)
+
+    contact_success = False
+    contact_form = ContactMessageForm()
+    if request.method == 'POST' and request.POST.get('form_type') == 'contact':
+        contact_form = ContactMessageForm(request.POST)
+        if contact_form.is_valid():
+            contact_form.save()
+            contact_success = True
+            contact_form = ContactMessageForm()
+
+    whatsapp_number = ''
+    if contacto and contacto.whatsapp:
+        whatsapp_number = ''.join(ch for ch in contacto.whatsapp if ch.isdigit())
+    elif about and about.telefono:
+        whatsapp_number = ''.join(ch for ch in about.telefono if ch.isdigit())
+
     return render(request, 'store/home.html', {
         'about': about,
         'proyectos': proyectos,
@@ -56,6 +72,9 @@ def home(request):
         'libros': libros,
         'categorias': categorias,
         'categoria_seleccionada': categoria_seleccionada,
+        'contact_form': contact_form,
+        'contact_success': contact_success,
+        'whatsapp_number': whatsapp_number,
     })
 
 

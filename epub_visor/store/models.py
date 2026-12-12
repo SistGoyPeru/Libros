@@ -9,6 +9,7 @@ class AboutMe(models.Model):
     hero_subtitle = models.CharField(max_length=500, blank=True, help_text='Texto descriptivo del hero')
     bio = models.TextField(blank=True)
     foto_url = models.CharField(max_length=500, blank=True)
+    cv_url = models.URLField(blank=True, help_text='Enlace a tu CV en PDF')
     email = models.EmailField(blank=True)
     telefono = models.CharField(max_length=50, blank=True)
     ubicacion = models.CharField(max_length=200, blank=True)
@@ -25,6 +26,7 @@ class AboutMe(models.Model):
 class Project(models.Model):
     titulo = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True)
+    resultado = models.CharField(max_length=300, blank=True, help_text='Resultado o métrica clave del proyecto')
     imagen_url = models.CharField(max_length=500, blank=True)
     url = models.URLField(blank=True, help_text='Enlace al proyecto')
     tecnologias = models.CharField(max_length=500, blank=True, help_text='Separadas por coma')
@@ -169,6 +171,22 @@ class ContactInfo(models.Model):
     class Meta:
         verbose_name = 'Información de contacto'
         verbose_name_plural = 'Información de contacto'
+
+class ContactMessage(models.Model):
+    nombre = models.CharField(max_length=200)
+    email = models.EmailField()
+    servicio = models.CharField(max_length=200, blank=True)
+    mensaje = models.TextField()
+    fecha = models.DateTimeField(auto_now_add=True)
+    leido = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f'{self.nombre} - {self.email}'
+
+    class Meta:
+        verbose_name = 'Mensaje de contacto'
+        verbose_name_plural = 'Mensajes de contacto'
+        ordering = ['-fecha']
 
 
 class Libro(models.Model):

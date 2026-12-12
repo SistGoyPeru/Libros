@@ -3,7 +3,7 @@ from django.urls import path
 from django.template.response import TemplateResponse
 from django.db.models import Count
 
-from .models import Libro, PayhipClick
+from .models import ContactMessage, Libro, PayhipClick
 
 
 @admin.register(Libro)
@@ -81,3 +81,10 @@ class PayhipClickAdmin(admin.ModelAdmin):
     def short_user_agent(self, obj):
         return obj.user_agent[:80]
     short_user_agent.short_description = 'User agent'
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('nombre', 'email', 'servicio', 'fecha', 'leido')
+    list_filter = ('leido', 'fecha')
+    search_fields = ('nombre', 'email', 'servicio', 'mensaje')
+
