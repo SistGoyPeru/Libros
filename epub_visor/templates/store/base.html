@@ -18,10 +18,8 @@
     <meta name="twitter:title" content="{% block twitter_title %}Portafolio de Alex Goyzueta Delgado | Data Analyst{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}Proyectos de anÃ¡lisis de datos, dashboards, automatizaciÃ³n y servicios profesionales.{% endblock %}">
     <meta name="twitter:image" content="{% block twitter_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'banner.png' %}{% endblock %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'style.css' %}?v=6">
+    <!-- fonts load async to avoid blocking -->
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=7">
     <link rel="icon" href="{% static 'logo1.jpg' %}" type="image/jpeg">
     <link rel="apple-touch-icon" href="{% static 'logo1.jpg' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
@@ -112,18 +110,13 @@
 </footer>
 
 <script>
-// Loader
+// Loader fast
 (function() {
     const loader = document.getElementById('loader');
-    function hideLoader() {
-        if (!loader || loader.dataset.done) return;
-        loader.dataset.done = '1';
-        loader.classList.add('loader-hidden');
-        setTimeout(() => { loader.style.display = 'none'; }, 400);
-    }
-    window.addEventListener('DOMContentLoaded', function() { setTimeout(hideLoader, 250); });
+    function hideLoader(){ if(!loader||loader.dataset.done) return; loader.dataset.done='1'; loader.classList.add('loader-hidden'); setTimeout(()=>loader.style.display='none',200); }
+    document.addEventListener('DOMContentLoaded', hideLoader);
     window.addEventListener('load', hideLoader);
-    setTimeout(hideLoader, 2000);
+    setTimeout(hideLoader, 800);
 })();
 
 // Dynamic year
@@ -212,22 +205,20 @@ revealElements.forEach(el => {
 });
 
 
-// 3D Tilt on cards
-document.querySelectorAll('.project-card, .service-card').forEach(card => {
+// 3D Tilt on cards (desktop only)
+if (window.matchMedia('(pointer:fine)').matches) {
+  document.querySelectorAll('.project-card, .service-card').forEach(card => {
+    let raf=null;
     card.addEventListener('mousemove', function(e) {
-        const rect = this.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = (y - centerY) / 20;
-        const rotateY = (centerX - x) / 20;
-        this.style.transform = perspective(1000px) rotateX(deg) rotateY(deg) translateY(-6px);
+      if (raf) return;
+      raf=requestAnimationFrame(()=>{ raf=null;
+        const r=this.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+        this.style.transform=perspective(1000px) rotateX(deg) rotateY(deg) translateY(-4px);
+      });
     });
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
-    });
-});
+    card.addEventListener('mouseleave', function(){ this.style.transform=''; });
+  });
+}
 
 // Portfolio guide avatar
 (function() {

@@ -47,7 +47,7 @@
         <div class="about-visual">
             <div class="avatar-frame">
                 <div class="avatar-glow"></div>
-                <img src="{% static 'avatar-data-analyst.svg' %}" alt="Avatar analista de datos IA" class="about-avatar">
+                <img src="{% static 'avatar-data-analyst.svg' %}" alt="Avatar analista de datos IA" class="about-avatar" width="360" height="360" decoding="async">
                 <div class="avatar-badge"><span class="dot"></span>Data Analyst + IA</div>
             </div>
         </div>
@@ -81,7 +81,7 @@
                 <span class="corner-bracket bl"></span>
                 <span class="corner-bracket br"></span>
                 {% if item.imagen_url %}
-                <img src="{{ item.imagen_url }}" alt="{{ item.titulo }}" loading="lazy">
+                <img src="{{ item.imagen_url }}" alt="{{ item.titulo }}" loading="lazy" decoding="async">
                 {% endif %}
                 <div class="project-content">
                     <h3>{{ item.titulo }}</h3>
@@ -121,7 +121,7 @@
         <div class="project-grid">
             {% for libro in libros %}
             <article class="project-card">
-                <img src="{% if libro.portada_archivo %}{{ libro.portada_archivo.url }}{% else %}{{ libro.portada_url|default:'https://via.placeholder.com/600x900?text=Portada' }}{% endif %}" alt="Portada de {{ libro.titulo }}">
+                <img src="{% if libro.portada_archivo %}{{ libro.portada_archivo.url }}{% else %}{{ libro.portada_url|default:'https://via.placeholder.com/600x900?text=Portada' }}{% endif %}" alt="Portada de {{ libro.titulo }}" loading="lazy" decoding="async">
                 <div class="project-content">
                     {% if libro.categoria %}<span class="project-tag">{{ libro.categoria }}</span>{% endif %}
                     <h3>{{ libro.titulo }}</h3>
@@ -158,7 +158,7 @@
             {% for item in cursos %}
             <article class="service-card">
                 {% if item.imagen_url %}
-                <img src="{{ item.imagen_url }}" alt="{{ item.titulo }}" style="width: 100%; border-radius: 12px; margin-bottom: 12px;">
+                <img src="{{ item.imagen_url }}" alt="{{ item.titulo }}" loading="lazy" decoding="async" style="width: 100%; border-radius: 12px; margin-bottom: 12px;">
                 {% endif %}
                 <h3>{{ item.titulo }}</h3>
                 <p>{{ item.descripcion|truncatechars:120 }}</p>
@@ -215,7 +215,7 @@
                 <span class="corner-bracket bl"></span>
                 <span class="corner-bracket br"></span>
                 {% if item.imagen_url %}
-                <img src="{{ item.imagen_url }}" alt="{{ item.titulo }}" style="width: 100%; border-radius: 12px; margin-bottom: 12px;">
+                <img src="{{ item.imagen_url }}" alt="{{ item.titulo }}" loading="lazy" decoding="async" style="width: 100%; border-radius: 12px; margin-bottom: 12px;">
                 {% endif %}
                 <h3>{{ item.titulo }}</h3>
                 <p>{{ item.resumen|default:item.contenido|truncatechars:120 }}</p>

@@ -13,7 +13,7 @@ a{color:inherit}
 .container{width:min(1200px,calc(100% - 48px));margin:0 auto}
 .ai-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .ai-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(78,242,232,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(78,242,232,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,#000 30%,transparent 100%);transform:perspective(800px) rotateX(25deg) scale(1.2);transform-origin:top;opacity:.7}
-.ai-orb{position:absolute;border-radius:50%;filter:blur(10px);opacity:.55;mix-blend-mode:screen}
+.ai-orb{position:absolute;border-radius:50%;filter:blur(6px);opacity:.45;mix-blend-mode:screen;will-change:transform}
 .ai-orb-a{width:420px;height:420px;left:-80px;top:120px;background:radial-gradient(circle at 30% 30%,#7cf7ff,rgba(78,242,232,0) 70%);animation:floatOrb 14s ease-in-out infinite}
 .ai-orb-b{width:520px;height:520px;right:-120px;top:40vh;background:radial-gradient(circle at 30% 30%,#b08cff,rgba(139,92,246,0) 70%);animation:floatOrb 18s ease-in-out infinite reverse}
 @keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
@@ -302,4 +302,10 @@ td{color:#d7e2f7}
   .portfolio-guide{left:auto !important;right:14px !important;top:auto !important;bottom:86px;transform:none}
   .guide-bubble{right:0;bottom:84px;width:min(280px,calc(100vw - 28px))}
   .guide-bubble::after{right:26px;bottom:-8px;transform:rotate(45deg)}
+}
+
+/* perf */
+.project-card,.service-card,.avatar-frame,.contact-card{content-visibility:auto;contain-intrinsic-size:1px 320px}
+@media (prefers-reduced-motion: reduce){
+  *,.hero-particle,.hero-ring::before,.data-stream,.ai-orb-a,.ai-orb-b,.guide-avatar-btn,.guide-pulse,.scroll-arrow::before{animation:none !important;transition:none !important}
 }
