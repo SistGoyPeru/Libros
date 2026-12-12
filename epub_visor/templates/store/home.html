@@ -38,22 +38,29 @@
             <a class="button button-secondary" href="#proyectos">VER PROYECTOS</a>
             {% if about and about.cv_url %}<a class="button button-secondary" href="{{ about.cv_url }}" target="_blank" rel="noopener">DESCARGAR CV</a>{% endif %}
         </div>
-        <div class="hero-status">
-            <span class="status-dot"></span> SISTEMA IA LISTO ? M?DULOS OPERATIVOS
-        </div>
     </div>
 </section>
 
 {% if about %}
 <section id="about" class="section">
-    <div class="container about-grid">
-        <div>
-            {% if about.foto_url %}<img src="{{ about.foto_url }}" alt="Foto de {{ about.nombre }}" style="width:180px;height:180px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);margin-bottom:20px;">{% endif %}
+    <div class="container about-grid about-grid-2">
+        <div class="about-visual">
+            <div class="avatar-frame">
+                <div class="avatar-glow"></div>
+                <img src="{% static 'avatar-data-analyst.svg' %}" alt="Avatar analista de datos IA" class="about-avatar">
+                <div class="avatar-badge"><span class="dot"></span>Data Analyst + IA</div>
+            </div>
+        </div>
+        <div class="about-copy">
+            <p class="eyebrow">Sobre m?</p>
             <h2>{{ about.nombre }}</h2>
-            {% if about.titulo %}<p class="eyebrow">{{ about.titulo }}</p>{% endif %}
+            {% if about.titulo %}<p class="about-role">{{ about.titulo }}</p>{% endif %}
             <p>{{ about.bio|linebreaksbr }}</p>
-            {% if about.ubicacion %}<p>?? {{ about.ubicacion }}</p>{% endif %}
-            {% if about.cv_url %}<p style="margin-top:16px;"><a class="button button-secondary" href="{{ about.cv_url }}" target="_blank" rel="noopener">Descargar CV</a></p>{% endif %}
+            {% if about.ubicacion %}<p class="about-meta">?? {{ about.ubicacion }}</p>{% endif %}
+            <div class="hero-actions" style="margin-top:22px;">
+                {% if about.cv_url %}<a class="button button-secondary" href="{{ about.cv_url }}" target="_blank" rel="noopener">Descargar CV</a>{% endif %}
+                <a class="button button-primary" href="#contacto">Hablemos</a>
+            </div>
         </div>
     </div>
 </section>
@@ -253,34 +260,64 @@
 {% if contacto %}
 <section id="contacto" class="section contact-section">
     <div class="container contact-inner">
-        <div class=\"contact-card\">
-            <h2>Hablemos de tu pr?ximo proyecto</h2>
-            {% if contacto.mensaje_bienvenida %}
-            <p>{{ contacto.mensaje_bienvenida }}</p>
-            {% else %}
-            <p>Si necesitas an?lisis de datos, dashboards, automatizaci?n o SEO local, escr?beme y te respondo con una propuesta concreta.</p>
-            {% endif %}
-            <div class=\"contact-actions\">
-                {% if contacto.email %}
-                <a class=\"button button-secondary\" href=\"mailto:{{ contacto.email }}\">Enviar correo</a>
-                {% endif %}
-                {% if contacto.whatsapp %}
-                <a class=\"button button-secondary\" href=\"https://wa.me/{{ contacto.whatsapp }}\" target=\"_blank\" rel=\"noopener\">Abrir WhatsApp</a>
-                {% endif %}
-                {% if contacto.telefono %}
-                <a class=\"button button-secondary\" href=\"tel:{{ contacto.telefono }}\">Llamar</a>
-                {% endif %}
+        <div class="contact-card contact-card-pro">
+            <div class="contact-layout">
+                <div class="contact-intro">
+                    <p class="eyebrow" style="margin-bottom:18px;">Contacto</p>
+                    <h2>Hablemos de tu pr?ximo proyecto</h2>
+                    {% if contacto.mensaje_bienvenida %}
+                    <p class="contact-lead">{{ contacto.mensaje_bienvenida }}</p>
+                    {% else %}
+                    <p class="contact-lead">Si necesitas an?lisis de datos, dashboards, automatizaci?n o SEO local, escr?beme y te respondo con una propuesta concreta.</p>
+                    {% endif %}
+                    <div class="contact-points">
+                        {% if contacto.email %}<div class="contact-point"><span class="cp-label">Email</span><span class="cp-value">{{ contacto.email }}</span></div>{% endif %}
+                        {% if contacto.whatsapp %}<div class="contact-point"><span class="cp-label">WhatsApp</span><span class="cp-value">{{ contacto.whatsapp }}</span></div>{% endif %}
+                        {% if contacto.ubicacion %}<div class="contact-point"><span class="cp-label">Ubicaci?n</span><span class="cp-value">{{ contacto.ubicacion }}</span></div>{% endif %}
+                    </div>
+                    <div class="contact-actions">
+                        {% if contacto.whatsapp %}
+                        <a class="button button-primary" href="https://wa.me/{{ contacto.whatsapp }}" target="_blank" rel="noopener">WhatsApp directo</a>
+                        {% endif %}
+                        {% if contacto.email %}
+                        <a class="button button-secondary" href="mailto:{{ contacto.email }}">Enviar correo</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="contact-form-wrap">
+                    <div class="form-head">
+                        <h3>Env?ame un mensaje</h3>
+                        <p>Te respondo lo antes posible.</p>
+                    </div>
+                    {% if contact_success %}
+                    <div class="form-success">Gracias, recib? tu mensaje. Te responder? pronto.</div>
+                    {% endif %}
+                    <form method="post" action="{% url 'home' %}#contacto" class="contact-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="form_type" value="contact">
+                        <div class="form-row">
+                            <div class="field-group">
+                                <label for="{{ contact_form.nombre.id_for_label }}">{{ contact_form.nombre.label }}</label>
+                                {{ contact_form.nombre }}
+                            </div>
+                            <div class="field-group">
+                                <label for="{{ contact_form.email.id_for_label }}">{{ contact_form.email.label }}</label>
+                                {{ contact_form.email }}
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label for="{{ contact_form.servicio.id_for_label }}">{{ contact_form.servicio.label }} <span class="opt">(opcional)</span></label>
+                            {{ contact_form.servicio }}
+                        </div>
+                        <div class="field-group">
+                            <label for="{{ contact_form.mensaje.id_for_label }}">{{ contact_form.mensaje.label }}</label>
+                            {{ contact_form.mensaje }}
+                        </div>
+                        <button type="submit" class="button button-primary form-submit">Enviar mensaje</button>
+                        <p class="form-note">Al enviar aceptas ser contactado para responder tu consulta.</p>
+                    </form>
+                </div>
             </div>
-            {% if contact_success %}<p style=\"margin-top:16px;color:var(--gold);\">Gracias, recib? tu mensaje. Te responder? pronto.</p>{% endif %}
-            <form method=\"post\" action=\"{% url 'home' %}#contacto\" style=\"margin-top:20px; display:grid; gap:12px; max-width:640px;\">
-                {% csrf_token %}
-                <input type=\"hidden\" name=\"form_type\" value=\"contact\">
-                {{ contact_form.nombre }}
-                {{ contact_form.email }}
-                {{ contact_form.servicio }}
-                {{ contact_form.mensaje }}
-                <button type=\"submit\" class=\"button button-primary\">Enviar mensaje</button>
-            </form>
         </div>
     </div>
 </section>

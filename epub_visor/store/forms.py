@@ -112,9 +112,15 @@ class ContactMessageForm(forms.ModelForm):
     class Meta:
         model = ContactMessage
         fields = ['nombre', 'email', 'servicio', 'mensaje']
+        labels = {
+            'nombre': 'Nombre',
+            'email': 'Correo electr?nico',
+            'servicio': 'Servicio de inter?s',
+            'mensaje': 'Cu?ntame sobre tu proyecto',
+        }
         widgets = {
-            'nombre': forms.TextInput(attrs={'placeholder': 'Tu nombre'}),
-            'email': forms.EmailInput(attrs={'placeholder': 'Tu correo'}),
-            'servicio': forms.TextInput(attrs={'placeholder': 'Servicio de interés (opcional)'}),
-            'mensaje': forms.Textarea(attrs={'rows': 4, 'placeholder': 'Cuéntame sobre tu proyecto...'}),
+            'nombre': forms.TextInput(attrs={'placeholder': 'Tu nombre', 'class': 'cf-input', 'autocomplete': 'name'}),
+            'email': forms.EmailInput(attrs={'placeholder': 'tu@correo.com', 'class': 'cf-input', 'autocomplete': 'email'}),
+            'servicio': forms.TextInput(attrs={'placeholder': 'Ej: Dashboard Power BI, SEO local...', 'class': 'cf-input'}),
+            'mensaje': forms.Textarea(attrs={'rows': 5, 'placeholder': 'Describe tu objetivo, plazos o lo que necesitas...', 'class': 'cf-input cf-textarea'}),
         }
