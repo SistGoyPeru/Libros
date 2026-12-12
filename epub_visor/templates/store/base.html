@@ -19,7 +19,7 @@
     <meta name="twitter:description" content="{% block twitter_description %}Proyectos de anÃ¡lisis de datos, dashboards, automatizaciÃ³n y servicios profesionales.{% endblock %}">
     <meta name="twitter:image" content="{% block twitter_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'banner.png' %}{% endblock %}">
     <!-- fonts load async to avoid blocking -->
-    <link rel="stylesheet" href="{% static 'style.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=8">
     <link rel="icon" href="{% static 'logo1.jpg' %}" type="image/jpeg">
     <link rel="apple-touch-icon" href="{% static 'logo1.jpg' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
@@ -79,10 +79,12 @@ const backBtn = document.getElementById('backToTop');
 window.addEventListener('scroll', function(){ backBtn.classList.toggle('visible', window.scrollY > 400); });
 
 const revealElements = document.querySelectorAll('.project-card, .service-card, .section-headline, .about-grid');
-const observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){ if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); } });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-revealElements.forEach(function(el){ el.classList.add('reveal'); observer.observe(el); });
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){ if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  revealElements.forEach(function(el){ el.classList.add('reveal','will-reveal'); observer.observe(el); });
+}
 
 if (window.matchMedia('(pointer:fine)').matches) {
   document.querySelectorAll('.project-card, .service-card').forEach(function(card){

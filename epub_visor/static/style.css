@@ -143,10 +143,11 @@ main{padding-top:76px}
 .footer-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(78,242,232,.35),transparent);max-width:260px}
 
 /* Loader */
-.loader{position:fixed;inset:0;background:#050811;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s ease,visibility .6s ease}
-.loader-hidden{opacity:0;visibility:hidden}
+.loader{position:fixed;inset:0;background:#050811;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .4s ease,visibility .4s ease;animation:loaderFailsafe .1s linear 1.5s forwards}
+.loader-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .loader-ring{width:140px;height:140px;border-radius:50%;border:2px solid rgba(78,242,232,.1);border-top-color:var(--primary);border-right-color:var(--violet);position:absolute;animation:spin 1.2s linear infinite;box-shadow:0 0 30px rgba(78,242,232,.08)}
 .loader-text{margin-top:170px;font-family:'JetBrains Mono',monospace;color:var(--primary);letter-spacing:4px;font-size:.78rem;text-transform:uppercase}
+@keyframes loaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 
 /* Back to top */
 .back-to-top{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:14px;background:rgba(10,18,34,.9);border:1px solid rgba(78,242,232,.35);color:var(--primary);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);pointer-events:none;transition:all .25s;z-index:500}
@@ -154,8 +155,9 @@ main{padding-top:76px}
 .back-to-top:hover{background:rgba(78,242,232,.12);transform:translateY(-3px)}
 
 /* Reveal */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.reveal.revealed{opacity:1;transform:translateY(0)}
+.reveal{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+.reveal.will-reveal{opacity:0;transform:translateY(28px)}
+.reveal.will-reveal.revealed{opacity:1;transform:translateY(0)}
 
 /* Misc */
 .empty-state{grid-column:1/-1;padding:40px;border:1px dashed rgba(120,160,255,.25);border-radius:16px;color:var(--muted);text-align:center;background:rgba(255,255,255,.02)}
